@@ -1646,40 +1646,40 @@ void Screen::handleSetOn(bool on, FrameCallback einkScreensaver)
             setInterval(0); // Draw ASAP
             runASAP = true;
         } else {
-            powerMon->clearState(meshtastic_PowerMon_State_Screen_On);
-#ifdef USE_EINK
-            // eInkScreensaver parameter is usually NULL (default argument), default frame used instead
-            setScreensaverFrames(einkScreensaver);
-#endif
-            LOG_INFO("Turn off screen");
-            buttonThread->setScreenFlag(false);
-#ifdef ELECROW_ThinkNode_M1
-            if (digitalRead(PIN_EINK_EN) == HIGH) {
-                digitalWrite(PIN_EINK_EN, LOW);
-            }
-#endif
-            dispdev->displayOff();
-#ifdef USE_ST7789
-            SPI1.end();
-#if defined(ARCH_ESP32)
-            pinMode(VTFT_LEDA, ANALOG);
-            pinMode(VTFT_CTRL, ANALOG);
-            pinMode(ST7789_RESET, ANALOG);
-            pinMode(ST7789_RS, ANALOG);
-            pinMode(ST7789_NSS, ANALOG);
-#else
-            nrf_gpio_cfg_default(VTFT_LEDA);
-            nrf_gpio_cfg_default(VTFT_CTRL);
-            nrf_gpio_cfg_default(ST7789_RESET);
-            nrf_gpio_cfg_default(ST7789_RS);
-            nrf_gpio_cfg_default(ST7789_NSS);
-#endif
-#endif
+//             powerMon->clearState(meshtastic_PowerMon_State_Screen_On);
+// #ifdef USE_EINK
+//             // eInkScreensaver parameter is usually NULL (default argument), default frame used instead
+//             setScreensaverFrames(einkScreensaver);
+// #endif
+//             LOG_INFO("Turn off screen");
+//             buttonThread->setScreenFlag(false);
+// #ifdef ELECROW_ThinkNode_M1
+//             if (digitalRead(PIN_EINK_EN) == HIGH) {
+//                 digitalWrite(PIN_EINK_EN, LOW);
+//             }
+// #endif
+//             dispdev->displayOff();
+// #ifdef USE_ST7789
+//             SPI1.end();
+// #if defined(ARCH_ESP32)
+//             pinMode(VTFT_LEDA, ANALOG);
+//             pinMode(VTFT_CTRL, ANALOG);
+//             pinMode(ST7789_RESET, ANALOG);
+//             pinMode(ST7789_RS, ANALOG);
+//             pinMode(ST7789_NSS, ANALOG);
+// #else
+//             nrf_gpio_cfg_default(VTFT_LEDA);
+//             nrf_gpio_cfg_default(VTFT_CTRL);
+//             nrf_gpio_cfg_default(ST7789_RESET);
+//             nrf_gpio_cfg_default(ST7789_RS);
+//             nrf_gpio_cfg_default(ST7789_NSS);
+// #endif
+// #endif
 
-#ifdef T_WATCH_S3
-            PMU->disablePowerOutput(XPOWERS_ALDO2);
-#endif
-            enabled = false;
+// #ifdef T_WATCH_S3
+//             PMU->disablePowerOutput(XPOWERS_ALDO2);
+// #endif
+//             enabled = false;
         }
         screenOn = on;
     }
@@ -1974,8 +1974,7 @@ int32_t Screen::runOnce()
     // standard screen switching is stopped.
     if (showingNormalScreen) {
         // standard screen loop handling here
-        if (config.display.auto_screen_carousel_secs > 0 &&
-            !Throttle::isWithinTimespanMs(lastScreenTransition, config.display.auto_screen_carousel_secs * 1000)) {
+        if (!Throttle::isWithinTimespanMs(lastScreenTransition, 3 * 1000)) {
 
 // If an E-Ink display struggles with fast refresh, force carousel to use full refresh instead
 // Carousel is potentially a major source of E-Ink display wear

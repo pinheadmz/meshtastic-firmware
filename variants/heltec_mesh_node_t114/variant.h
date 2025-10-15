@@ -106,8 +106,8 @@ No longer populated on PCB
 
 // I2C bus 1
 // Available on header pins, for general use
-#define PIN_WIRE1_SDA (0 + 16) // P0.16
-#define PIN_WIRE1_SCL (0 + 13) // P0.13
+#define PIN_WIRE1_SDA (0 + 9)  // P0.9
+#define PIN_WIRE1_SCL (0 + 10) // P0.10
 
 // QSPI Pins
 #define PIN_QSPI_SCK (32 + 14)
@@ -153,18 +153,18 @@ No longer populated on PCB
 #define GPS_L76K
 
 // #define PIN_GPS_RESET (32 + 6) // An output to reset L76K GPS. As per datasheet, low for > 100ms will reset the L76K
-#define GPS_RESET_MODE LOW
+// #define GPS_RESET_MODE LOW
 // #define PIN_GPS_EN (21)
-#define VEXT_ENABLE (0 + 21)
-#define PERIPHERAL_WARMUP_MS 1000 // Make sure I2C QuickLink has stable power before continuing
-#define VEXT_ON_VALUE HIGH
+// #define VEXT_ENABLE (0 + 21)
+// #define PERIPHERAL_WARMUP_MS 1000 // Make sure I2C QuickLink has stable power before continuing
+// #define VEXT_ON_VALUE HIGH
 // #define GPS_EN_ACTIVE HIGH
-#define PIN_GPS_STANDBY (32 + 2) // An output to wake GPS, low means allow sleep, high means force wake
+// #define PIN_GPS_STANDBY (32 + 2) // An output to wake GPS, low means allow sleep, high means force wake
 #define PIN_GPS_PPS (32 + 4)
 // Seems to be missing on this new board
 // #define PIN_GPS_PPS (32 + 4)  // Pulse per second input from the GPS
-#define GPS_TX_PIN (32 + 5) // This is for bits going TOWARDS the CPU
-#define GPS_RX_PIN (32 + 7) // This is for bits going TOWARDS the GPS
+#define GPS_TX_PIN (13) // This is for bits going TOWARDS the CPU
+#define GPS_RX_PIN (16) // This is for bits going TOWARDS the GPS
 
 #define GPS_THREAD_INTERVAL 50
 
